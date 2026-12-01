@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEDGUARD | Federated IoT Security Platform</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">FG</div><div><strong>FEDGUARD</strong><small>SECURITY OPERATIONS</small></div></div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="#overview" class="nav-link active" data-page="overview"><span>01</span>Command Center</a>
+            <a href="#threats" class="nav-link" data-page="threats"><span>02</span>Live Threat Monitoring</a>
+            <a href="#topology" class="nav-link" data-page="topology"><span>03</span>3D IoT Topology</a>
+            <a href="#flow" class="nav-link" data-page="flow"><span>04</span>Traffic & Update Flow</a>
+            <a href="#learning" class="nav-link" data-page="learning"><span>05</span>Federated Learning</a>
+            <a href="#security" class="nav-link" data-page="security"><span>06</span>Update Security Center</a>
+            <a href="#experiments" class="nav-link" data-page="experiments"><span>07</span>Security Testing Lab</a>
+            <a href="#threatintel" class="nav-link" data-page="threatintel"><span>08</span>Threat Intelligence</a>
+            <a href="#clients" class="nav-link" data-page="clients"><span>09</span>Client Monitoring</a>
+            <a href="#energy" class="nav-link" data-page="energy"><span>10</span>Energy Analytics</a>
+            <a href="#logs" class="nav-link" data-page="logs"><span>11</span>Audit Logs</a>
+            <a href="#reports" class="nav-link" data-page="reports"><span>12</span>Reports & Analysis</a>
+        </nav>
+        <div class="sidebar-status"><span class="status-dot"></span><div><strong id="connectionText">Checking backend</strong><small>Local Flask API</small></div></div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div><div class="eyebrow" id="breadcrumb">WORKSPACE / COMMAND CENTER</div><h1 id="pageTitle">Command Center</h1></div>
+            <div class="topbar-actions"><span class="status-pill" id="systemStatus">STATUS / NOT CONNECTED</span><span class="round-pill" id="roundChip">ROUND 0 / 5</span></div>
+        </header>
+
+        <section class="page active" id="overview" data-title="Command Center">
+            <div class="hero-panel"><div><div class="eyebrow">FEDERATED IOT DEFENCE</div><h2>Security Operations Overview</h2><p>Backend-connected experiment state, model performance and update validation.</p></div><div class="hero-state"><small>EXPERIMENT STATUS</small><strong id="heroStatus">Not available</strong><span id="lastUpdate">No successful backend update</span></div></div>
+            <div class="metric-grid" id="overviewMetrics"></div>
+            <div class="grid-2">
+                <div class="panel"><div class="panel-head"><div><div class="eyebrow">MODEL PERFORMANCE</div><h3>Round Evaluation</h3></div></div><div id="performanceEmpty" class="empty">No experiment has been executed.</div><canvas id="performanceChart"></canvas></div>
+                <div class="panel"><div class="panel-head"><div><div class="eyebrow">SECURITY DECISION</div><h3>Update Distribution</h3></div></div><div id="decisionEmpty" class="empty">No update decisions are available.</div><canvas id="decisionChart"></canvas></div>
+            </div>
+        </section>
+
+        <section class="page" id="threats" data-title="Live Threat Monitoring">
+            <div class="metric-grid" id="threatMetrics"></div>
+            <div class="grid-2">
+                <div class="panel"><div class="panel-head"><div><div class="eyebrow">DATASET REPLAY</div><h3>Traffic Classification Summary</h3></div></div><div id="trafficSummary" class="data-list"></div></div>
+                <div class="panel"><div class="panel-head"><div><div class="eyebrow">BATCH PROGRESS</div><h3>Processed Dataset Results</h3></div></div><div class="table-wrap"><table><thead><tr><th>Batch</th><th>Source</th><th>Records</th><th>Normal</th><th>DDoS</th><th>Confidence</th></tr></thead><tbody id="trafficBatchTable"><tr><td colspan="6" class="empty">No traffic classification results.</td></tr></tbody></table></div></div>
+            </div>
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">CLIENT-WISE DATASET REPLAY</div><h3>Traffic Detection by Federated Client</h3></div></div><div class="table-wrap"><table><thead><tr><th>Client</th><th>Records</th><th>Actual Normal</th><th>Actual DDoS</th><th>Predicted Normal</th><th>Predicted DDoS</th><th>Mean Confidence</th></tr></thead><tbody id="clientTrafficTable"><tr><td colspan="7" class="empty">No client traffic results.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="topology" data-title="Live IoT Network Topology">
+            <div class="panel">
+                <div class="panel-head"><div><div class="eyebrow">VIRTUAL REPRESENTATIONS</div><h3>Federated IoT Network</h3></div><div class="legend"><span><i class="blue"></i>Client</span><span><i class="green"></i>Accepted</span><span><i class="red"></i>Rejected</span></div></div>
+                <div class="topology-layout"><div id="network3d"><canvas id="networkCanvas"></canvas><div class="canvas-controls">DRAG TO ROTATE · SCROLL TO ZOOM</div></div><aside class="detail-panel" id="topologyDetail"><div class="empty">Select a client node or aggregation server.</div></aside></div>
+            </div>
+        </section>
+
+        <section class="page" id="flow" data-title="Packet and Model-Update Flow">
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">MODEL UPDATE JOURNEY</div><h3>Client → Validation → FedAvg</h3></div></div><div class="workflow" id="workflow"><div class="workflow-node" data-step="client"><b>01</b><strong>Client Training</strong><small>Real local SGD updates</small></div><div class="workflow-arrow">→</div><div class="workflow-node" data-step="transfer"><b>02</b><strong>Update Transfer</strong><small>Model deltas to server</small></div><div class="workflow-arrow">→</div><div class="workflow-node" data-step="security"><b>03</b><strong>Security Validation</strong><small>Robust norm/direction checks</small></div><div class="workflow-arrow">→</div><div class="workflow-node" data-step="fedavg"><b>04</b><strong>Trusted FedAvg</strong><small>Accepted updates only</small></div></div></div>
+            <div class="grid-2"><div class="panel"><div class="panel-head"><div><div class="eyebrow">LATEST TRANSFER</div><h3>Update Decisions</h3></div></div><div class="table-wrap"><table><thead><tr><th>Round</th><th>Client</th><th>Norm</th><th>Threshold</th><th>Status</th></tr></thead><tbody id="flowTable"><tr><td colspan="5" class="empty">No update data.</td></tr></tbody></table></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h3>Live Transfer Events</h3></div></div><div id="flowEvents" class="event-list"><div class="empty">No events received.</div></div></div></div>
+        </section>
+
+        <section class="page" id="security" data-title="Attack Detection and Security Center">
+            <div class="metric-grid" id="securityMetrics"></div>
+            <div class="grid-2"><div class="panel"><div class="panel-head"><div><div class="eyebrow">SIMULATION CONFIGURATION</div><h3>Configured Attack Context</h3></div></div><div id="attackContext" class="data-list"></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">DEFENCE METHOD</div><h3>Leave-One-Out Robust Validation</h3></div></div><p class="description">The backend calculates update norms and directional consistency, with a robust leave-one-out reference built from the other clients. Rejected updates are excluded from aggregation.</p></div></div>
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">DECISION RECORD</div><h3>Security Validation History</h3></div></div><div class="table-wrap"><table><thead><tr><th>Round</th><th>Client</th><th>Malicious</th><th>Norm</th><th>Threshold</th><th>Status</th></tr></thead><tbody id="securityTable"><tr><td colspan="6" class="empty">No security decisions.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="learning" data-title="Federated Learning Monitor">
+            <div class="grid-2"><div class="panel"><div class="panel-head"><div><div class="eyebrow">MODEL PERFORMANCE</div><h3>Metrics by Round</h3></div></div><canvas id="learningChart"></canvas></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">FEDAVG STATE</div><h3>Current Training State</h3></div></div><div id="learningState" class="data-list"></div></div></div>
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">ROUND RESULTS</div><h3>Evaluation Log</h3></div></div><div class="table-wrap"><table><thead><tr><th>Round</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>False Positive Rate</th></tr></thead><tbody id="roundTable"><tr><td colspan="6" class="empty">No round metrics.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="threatintel" data-title="Threat Intelligence">
+            <div class="grid-2">
+                <div class="panel"><div class="panel-head"><div><div class="eyebrow">SUPPORTED NETWORK CLASS</div><h3>Normal Traffic</h3></div></div><div class="data-list"><div><span>Attack name</span><strong>Normal / Benign</strong></div><div><span>Description</span><strong>Traffic classified as non-malicious by the binary intrusion-detection model.</strong></div><div><span>Observed records</span><strong id="intelNormal">Not available</strong></div><div><span>Defensive response</span><strong>General monitoring and baseline comparison; no automatic action unless implemented.</strong></div></div></div>
+                <div class="panel"><div class="panel-head"><div><div class="eyebrow">SUPPORTED NETWORK CLASS</div><h3>DDoS Traffic</h3></div></div><div class="data-list"><div><span>Attack name</span><strong>DDoS</strong></div><div><span>Description</span><strong>Traffic classified as malicious by the binary intrusion-detection model.</strong></div><div><span>Observed records</span><strong id="intelDdos">Not available</strong></div><div><span>Detection limitation</span><strong>Dataset labels are binary; no finer DDoS subtype is identified.</strong></div><div><span>Defensive response</span><strong>Review source patterns and apply operational controls outside this application.</strong></div></div></div>
+            </div>
+        </section>
+
+        <section class="page" id="clients" data-title="IoT Client Management">
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">CONFIGURED CLIENTS</div><h3>Virtual IoT Client Registry</h3></div></div><div id="clientCards" class="client-grid"></div></div>
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">PARTICIPATION</div><h3>Client Update and Participation History</h3></div></div><div class="table-wrap"><table><thead><tr><th>Client</th><th>Rounds Seen</th><th>Accepted</th><th>Rejected</th><th>Latest Status</th></tr></thead><tbody id="clientTable"><tr><td colspan="5" class="empty">No client activity.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="energy" data-title="Energy and Resource Analytics">
+            <div class="metric-grid" id="energyMetrics"></div>
+            <div class="grid-2"><div class="panel"><div class="panel-head"><div><div class="eyebrow">SIMULATED RESOURCE USE</div><h3>Energy Used by Round</h3></div></div><canvas id="energyChart"></canvas></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">CONFIGURATION</div><h3>Client Energy Budgets</h3></div></div><div id="energyConfig" class="data-list"></div></div></div>
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">PARTICIPATION LOG</div><h3>Selected Clients and Remaining Energy</h3></div></div><div class="table-wrap"><table><thead><tr><th>Round</th><th>Client</th><th>Participated</th><th>Used</th><th>Remaining</th></tr></thead><tbody id="participationTable"><tr><td colspan="5" class="empty">No participation data.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="explainability" data-title="Explainable Security Analysis">
+            <div class="grid-2"><div class="panel"><div class="panel-head"><div><div class="eyebrow">DETECTION SIGNALS</div><h3>Why an Update Was Rejected</h3></div></div><div id="decisionExplain" class="data-list"></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">MODEL CONTEXT</div><h3>Global Performance Evidence</h3></div></div><div id="explainMetrics" class="data-list"></div></div></div>
+        </section>
+
+        <section class="page" id="logs" data-title="Event and Audit Logs">
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">AUDIT TRAIL</div><h3>Backend Events</h3></div><input id="logSearch" class="search" type="search" placeholder="Search event log" aria-label="Search event log"></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Type</th><th>Message</th></tr></thead><tbody id="eventTable"><tr><td colspan="3" class="empty">No audit events.</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="experiments" data-title="Experiment Management">
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">CONTROLLED RESEARCH ONLY</div><h3>Federated Security Testing Lab</h3></div><span class="tag">ATTACK INJECTION / RESEARCH</span></div><div class="control-grid">
+                <label>Aggregation strategy<select id="strategySelect"><option value="standard">Standard FedAvg</option><option value="security">Security-aware FedAvg</option></select></label>
+                <label>Attack scenario<select id="attackSelect"><option value="none">Benign / No attack</option><option value="scale">Scale attack</option><option value="sign_flip">Sign-flip attack</option></select></label>
+                <label>Malicious clients<select id="maliciousSelect" multiple size="5"><option value="client1">Client 1</option><option value="client2">Client 2</option><option value="client3">Client 3</option><option value="client4">Client 4</option><option value="client5" selected>Client 5</option></select></label>
+                <label>Attack scale<input id="attackScale" type="number" min="1" step="1" value="50"></label>
+                <label class="toggle-row">Energy-aware selection<input id="energyAware" type="checkbox"></label>
+            </div><div class="control-actions"><button class="btn-primary" id="startBtn">START EXPERIMENT</button><button class="btn-secondary" id="resetBtn">RESET STATE</button><span id="controlMessage" class="muted">Ready.</span></div></div>
+        </section>
+
+        <section class="page" id="reports" data-title="Reports and Performance Analysis">
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">FINAL OUTPUT</div><h3>Experiment Report</h3></div></div><div id="reportMetrics" class="report-summary"></div><div class="control-actions"><button class="btn-primary" id="downloadCsv">DOWNLOAD CSV</button><button class="btn-secondary" id="downloadJson">DOWNLOAD JSON</button></div><p id="reportHint" class="muted">Complete an experiment to enable reports.</p></div>
+        </section>
+
+        <section class="page" id="config" data-title="System Configuration">
+            <div class="grid-2"><div class="panel"><div class="panel-head"><div><div class="eyebrow">APPLICATION</div><h3>Runtime Status</h3></div></div><div id="systemConfig" class="data-list"></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">MODEL</div><h3>Training Configuration</h3></div></div><div class="data-list"><div><span>Algorithm</span><strong>FedAvg + SGDClassifier</strong></div><div><span>Communication rounds</span><strong>5</strong></div><div><span>Local epochs</span><strong>3</strong></div><div><span>Random seed</span><strong>42</strong></div><div><span>Energy units</span><strong>Illustrative simulation units</strong></div></div></div></div>
+        </section>
+    </main>
+</div>
+<script src="/network3d.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
